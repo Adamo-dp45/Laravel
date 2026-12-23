@@ -3342,3 +3342,22 @@ Dans l'onglet Resources de l'inspecteur, la liste ne se charge pas toute seule :
 
 
 
+
+
+
+- **Laravel Go** et **Laravel Rust** : offir la philo de laravel pour d'autres langages
+    > à l'installation il nous demande maintenant : php, go ou rust
+    > Par défaut a un dossier `./agents` qui contient des skills qui explique aux agents ai comment fonctionne le framework, et un fichier `AGENTS.md` qui contient beaucoup d'informations
+
+    ORM go.. intéressant `GORM`
+
+
+
+
+
+
+
+
+
+
+- Laravel API Platform, faire une nouvelle installation, Inertia dans Laravel
