@@ -18,7 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->validateCsrfTokens(['/api/folders/*']); // Permet de désactiver le csrf token pour une route
+        $middleware->validateCsrfTokens(['/api/folders/*', 'mcp']); // Permet de désactiver le csrf token pour une route
         // $middleware->prepend(SetLocaleFromUrl::class); -- Un middleware global aussi
         $middleware->append(HTMXMiddleware::class); // Ou.. middleware global appliqué à toutes les requêtes
         // $middleware->append(ApiCustomMiddleware::class);

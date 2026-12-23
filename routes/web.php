@@ -11,6 +11,7 @@ use App\Http\Controllers\FileController;
 use App\Http\Controllers\FolderController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ImageController;
+use App\Http\Controllers\MCPController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PictureController;
 use App\Http\Controllers\ProfileController;
@@ -188,3 +189,6 @@ Route::resource('comment', CommentController::class);
 RateLimiter::for('login', function ($request) {
     return Limit::perMinute(5)->by($request->email.$request->ip());
 });
+
+// -- Mcp -- //
+Route::post('/mcp', [MCPController::class, 'entry'])->name('mcp.entry');
