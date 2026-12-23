@@ -76,6 +76,8 @@ if(select !== null) {
     })
 }
 // ----- //
+/* On a des évènements pour pouvoir récupérer le moment ou un fichier a été sélectionné
+ */
 const input = document.querySelector('.input')
 const filemanager = document.querySelector('file-manager')
 const button = document.querySelector('.button')

@@ -9,8 +9,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 class FolderController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        // $directories = Storage::disk('public')->directories($request->query->get('parent')); -- Si le mode lazy-folder est activé 
         $directories = Storage::disk('public')->allDirectories(); // Les dossiers qui sont dans le storage
         return collect($directories)->map([$this, 'toArray']); // Permet de récupérer une collection à partir du tableau de directories
     }

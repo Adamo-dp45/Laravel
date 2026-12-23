@@ -444,25 +444,41 @@
 
 
 
-Le jwt n'est que du json encodée en base64 avec une partie signature, l'inconvenient est que çe n'est pas possible d'invalider facilement un token jwt, vu que c'est standardisé il y'a beaucoup de librairie
-, pour les shemas voir les images
 
 
 
 
+**JWT `jwt.io`** Json Web Token : pour les shemas voir les images `public/readme`, un standard qui permet d'expliquer comment va fonctionner un token
+- le principe.. le jwt token contient 3 chaîne de caractère séparé par des . la 1ère représente une en-tête `Header` n'est que du json encodée en base64 avec une partie signature `alg` et `typ` type de token utilisé (JWT) à l'intérieur, la 2ème le payload(le contenu du token) avec une claim `sub`(ou iss, aud, etc... qui ont tous une signification, pour plus d'infos chercher 'standard jwt' et en 3ème la signature(dépend de l'algo utilisé, pourrait être un secret ou clé privée et public),
+- sur l'image, le problème avec le système de token est qu'il centralise tout au tour du serveur d'auth (laravel), donc beaucoup de pression sur ce serveur et la base de données, c'est là que jwt intervient (dans le token jwt on peut mettre une date d'expiration), l'avantage est que le serveur de websocket à seulement à connaître la clé privée et il peut tout seule sans avoir besoin de contacter le serveur d'auth(laravel) va pouvoir vérifié si la signature est valide, si la date d'expiration est bonne.. permet d'aléger la pression qui est mis sur le serveur d'auth.. il y'a des inconvenients, le 1er est que çe n'est pas possible d'invalider facilement un token jwt ex: un utilisateur se connecte puis obtient le token jwt et là il supprime son compte mais le token est encore valide donc s'il essaie de se connecté au serveur de websokcet ça va passer même si drrière l'utilisateur à été suprimé alors que dans le cas d'un token classique si un utilisateur a été supprimé on peut supprimer tous les tokens qui lui sont associés et du coup lorsque le serveur de websocket va contacter notre partie auth, il lui dira que l'utilisateur n'existe plus
+- Vu que c'est standardisé il y'a beaucoup de librairie, dans notre cas notre serveur d'auth sera Laravel et notre partie Websocket avec Nodejs.. et au niveau des librairies on différentes cases qui nous explique ce qu'il supporte(les types d'algorithme qui sont supporté et les !! de claims !!, etc...)
 
-**JWT** - Permet le partage d'information en temps réel d'un navigateur à un autre et aussi d'une app php à une app node mais fonctionne sur un vps ou un serveur dédié
-- Dans la documentation `jwt.io` on vas dans `Libraries` et on choisi une pour notre langage de programmation
+- Dans doc `Libraries` et on choisi une pour notre langage de programmation
     > composer require firebase/php-jwt : Pour la partie php, permet de générer un token jwt
-    > npm install jsonwebtoken : Pour la partie node, permettra de vérifier le token
+    > npm install jsonwebtoken : !! la partie node, permettra de vérifier le token
     > npm i --save-dev nodemon
-    > npm i dotenv : Pour utiliser un fichier `.env`
-- npx nodemon ./websocket/server.js : Pour démarrer notre serveur le websocket
+    > npm i dotenv : !! utiliser un fichier `.env`
+- npx nodemon ./websocket/server.js : !! démarrer notre serveur le websocket
 - npm i --save socket.io : Pour utiliser le serveur de websocket coté serveur
 - npm i --save socket.io-client : !! côté client
 
-- Le `jwt` est surtout utilisé dans une application pour gérer l’authentification et l’autorisation de manière sécurisée et sans état `stateless`
-    > Après connection le serveur génère un jwt qui est renvoyé au client qui le stocke dans le localStorage ou dans un cookie HTTPOnly, pour chaque requête le client envoie ce jwt dans l’en-tête `Authorization: Bearer`, Le serveur vérifie la signature du token pour savoir si la requête est autorisée, sans avoir à stocker de session en base ou en mémoire ce qui permet de créer des communications bidirectionnelles en temps réel entre un client et un serveur, on peut utiliser ce système pour créer des `Chat en ligne` - `Jeux multijoueur` - `Notification en direct`
+- Le `jwt` est surtout utilisé dans une application pour gérer l'authentification et l'autorisation de manière sécurisée et sans état `stateless`
+    > Après connection le serveur génère un jwt qui est renvoyé au client qui le stocke dans le localStorage ou dans un cookie HTTPOnly, pour chaque requête le client envoie ce jwt dans l'en-tête `Authorization: Bearer`, Le serveur vérifie la signature du token pour savoir si la requête est autorisée, sans avoir à stocker de session en base ou en mémoire ce qui permet de créer des communications bidirectionnelles en temps réel entre un client et un serveur
+
+Tp:
+- On.. en place un système qui permet de vérifier la présence des utilisateurs sur le site et si un utilisateur venait à quitter l'application il est auto retirer de la liste pour tous les autres utilisateurs connecté, via le `jwt` et `websocket` qu'on peut utiliser pour créer des `Chat en ligne` - `Jeux multijoueur` - `Notification en direct`
+    > on a utilisé laravel pour l'application web et pour le système de présence socket.io et nodejs
+
+    - websocket : !! le partage d'information en temps réel d'un navigateur à un autre et aussi d'une app php à une app node mais fonctionne sur un vps ou un serveur dédié
+    - websocket voir js
+
+
+
+
+
+
+
+
 
 **Badge** - Pour utiliser mon système de badge on crée une migration qui étant de `BadgeMigration`, on ajoute le trait `Badgable` à `User`, on enregistre mon `BadgeSubscriber` et on envoi une notification à l'utilisateur qui débloque un badge
 
