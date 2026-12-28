@@ -476,10 +476,6 @@ Tp:
 
 
 
-
-
-
-
 **Badge** - Pour utiliser mon système de badge on crée une migration qui étant de `BadgeMigration`, on ajoute le trait `Badgable` à `User`, on enregistre mon `BadgeSubscriber` et on envoi une notification à l'utilisateur qui débloque un badge
 
 **Messagerie interne** - Un système de messagerie interne `ConversationsController`
